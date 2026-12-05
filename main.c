@@ -1,6 +1,8 @@
 #include "raylib.h"
 #define CANVAS_WIDTH 600
 #define CANVAS_HEIGHT 600
+#define CANVAS_COLOR WHITE
+#define BRUSH_COLOR BLACK
 int draw_buttons();
 
 int main(void){
@@ -15,7 +17,7 @@ int main(void){
 	SetTargetFPS(60);
 	RenderTexture2D canvas = LoadRenderTexture(CANVAS_WIDTH, CANVAS_HEIGHT);
 	BeginTextureMode(canvas);
-	ClearBackground(BLANK);//BLANK represents Transparent.
+	ClearBackground(CANVAS_COLOR);//BLANK represents Transparent.
 	EndTextureMode();
 	Rectangle canvas_dims={0,0, canvas.texture.width, -canvas.texture.height};
 	while(!WindowShouldClose())
@@ -23,7 +25,7 @@ int main(void){
 
 		if(button_value==1){
 			BeginTextureMode(canvas);
-			ClearBackground(WHITE);
+			ClearBackground(CANVAS_COLOR);
 			EndTextureMode();
 			button_value=0;
 		}else if(button_value==2){
@@ -36,9 +38,9 @@ int main(void){
 			y=GetMouseY();
 			current_mouse=(Vector2){x,y};
 			if(!first_point_of_interaction){
-				DrawLineEx(previous_mouse, current_mouse, brush_size, BLACK);
+				DrawLineEx(previous_mouse, current_mouse, brush_size, BRUSH_COLOR);
 			}
-			DrawCircle(x, y, (float)brush_size/2, BLACK);
+			DrawCircle(x, y, (float)brush_size/2, BRUSH_COLOR);
 			first_point_of_interaction=false;
 			previous_mouse=current_mouse;
 			EndTextureMode();
@@ -48,7 +50,7 @@ int main(void){
 		BeginDrawing();
 		ClearBackground(WHITE);
 		//Canvas
-		DrawTextureRec(canvas.texture, canvas_dims, position, WHITE);
+		DrawTextureRec(canvas.texture, canvas_dims, position, CANVAS_COLOR);
 		DrawFPS(5,5);
 		button_value=draw_buttons();
 		EndDrawing();
