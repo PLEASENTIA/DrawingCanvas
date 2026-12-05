@@ -4,8 +4,10 @@
 #define CANVAS_COLOR WHITE
 #define BRUSH_COLOR BLACK
 int draw_buttons();
+int mouse_over_buttons();
 
 int main(void){
+	bool disable_drawing=false;
 	float brush_size=10.0f;
 	Vector2 position={0,0};
 	Vector2 previous_mouse={0,0};
@@ -36,7 +38,7 @@ int main(void){
 			UnloadImage(img);
 			button_value=0;
 		}
-		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
+		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT) && !mouse_over_buttons()){
 			BeginTextureMode(canvas);
 			x=GetMouseX();
 			y=GetMouseY();
@@ -51,6 +53,7 @@ int main(void){
 		}else{
 			first_point_of_interaction=true;
 		}
+		disable_drawing=false;
 		BeginDrawing();
 		ClearBackground(WHITE);
 		//Canvas
@@ -95,4 +98,15 @@ int draw_buttons(){
 		return 2;
 	}
 	return 0;
+}
+int mouse_over_buttons(){
+	Vector2 mouse_coords={GetMouseX(), GetMouseY()};
+	Rectangle collision_box1={(float)CANVAS_WIDTH*(1.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
+	Rectangle collision_box2={(float)CANVAS_WIDTH*(3.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
+	if(CheckCollisionPointRec(mouse_coords, collision_box1) || CheckCollisionPointRec(mouse_coords, collision_box2)){
+		return 1;
+	}else{
+		return 0;
+	}
+
 }
