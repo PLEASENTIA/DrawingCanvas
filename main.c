@@ -7,7 +7,6 @@ int draw_buttons();
 int mouse_over_buttons();
 
 int main(void){
-	bool disable_drawing=false;
 	float brush_size=10.0f;
 	Vector2 position={0,0};
 	Vector2 previous_mouse={0,0};
