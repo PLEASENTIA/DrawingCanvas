@@ -30,6 +30,10 @@ int main(void){
 			button_value=0;
 		}else if(button_value==2){
 			//Export image as specified format as input for other project;
+			Image img=LoadImageFromTexture(canvas.texture);
+			ImageFlipVertical(&img);//Because OpenGL renders RenderTexture2D vertically inverted in memory
+			ExportImage(img, "img.png");
+			UnloadImage(img);
 			button_value=0;
 		}
 		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
