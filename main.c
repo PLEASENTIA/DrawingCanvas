@@ -1,7 +1,7 @@
 #include "raylib.h"
 #define CANVAS_WIDTH 600
 #define CANVAS_HEIGHT 600
-void draw_buttons();
+int draw_buttons();
 
 int main(void){
 	float brush_size=10.0f;
@@ -10,6 +10,7 @@ int main(void){
 	Vector2 current_mouse={0,0};
 	float x,y;
 	bool first_point_of_interaction=true;
+	int button_value=0;
 	InitWindow(CANVAS_WIDTH, CANVAS_HEIGHT, "DrawingScreen");
 	SetTargetFPS(60);
 	RenderTexture2D canvas = LoadRenderTexture(CANVAS_WIDTH, CANVAS_HEIGHT);
@@ -20,6 +21,15 @@ int main(void){
 	while(!WindowShouldClose())
 	{
 
+		if(button_value==1){
+			BeginTextureMode(canvas);
+			ClearBackground(WHITE);
+			EndTextureMode();
+			button_value=0;
+		}else if(button_value==2){
+			//Export image as specified format as input for other project;
+			button_value=0;
+		}
 		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
 			BeginTextureMode(canvas);
 			x=GetMouseX();
@@ -40,14 +50,14 @@ int main(void){
 		//Canvas
 		DrawTextureRec(canvas.texture, canvas_dims, position, WHITE);
 		DrawFPS(5,5);
-		draw_buttons();
+		button_value=draw_buttons();
 		EndDrawing();
 	}
 	UnloadRenderTexture(canvas);
 	CloseWindow();
 	return 0;
 }
-void draw_buttons(){
+int draw_buttons(){
 	//Clear button
 	Rectangle rec1={(float)CANVAS_WIDTH*(1.0f/4), (float)CANVAS_HEIGHT*(9.0f/10), 100, 50};
 	Vector2 origin1={(float)rec1.width/2, (float)rec1.height/2};
@@ -67,4 +77,16 @@ void draw_buttons(){
 	Vector2 text_origin2={text_size2.x/2, text_size2.y/2};
 	Vector2 text_position2={rec2.x, rec2.y};
 	DrawTextPro(GetFontDefault(), "Done", text_position2, text_origin2, 0, 20, 10, BLACK);
+
+	//Collision checks for button presses
+	Vector2 mouse_coords={GetMouseX(), GetMouseY()};
+	Rectangle collision_box1={(float)CANVAS_WIDTH*(1.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
+	Rectangle collision_box2={(float)CANVAS_WIDTH*(3.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
+	int button_value=0;
+	if(CheckCollisionPointRec(mouse_coords, collision_box1) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
+		return 1;
+	}else if(CheckCollisionPointRec(mouse_coords, collision_box2) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
+		return 2;
+	}
+	return 0;
 }
