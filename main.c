@@ -17,7 +17,7 @@ int main(void){
 	SetTargetFPS(60);
 	RenderTexture2D canvas = LoadRenderTexture(CANVAS_WIDTH, CANVAS_HEIGHT);
 	BeginTextureMode(canvas);
-	ClearBackground(CANVAS_COLOR);//BLANK represents Transparent.
+	ClearBackground(CANVAS_COLOR);
 	EndTextureMode();
 	Rectangle canvas_dims={0,0, canvas.texture.width, -canvas.texture.height};
 	while(!WindowShouldClose())
