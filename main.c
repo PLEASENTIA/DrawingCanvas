@@ -52,7 +52,6 @@ int main(void){
 		}else{
 			first_point_of_interaction=true;
 		}
-		disable_drawing=false;
 		BeginDrawing();
 		ClearBackground(WHITE);
 		//Canvas
