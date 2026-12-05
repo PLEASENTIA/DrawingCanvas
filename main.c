@@ -11,18 +11,32 @@ int main(void){
 	EndTextureMode();
 	Rectangle canvas_dims={0,0, canvas.texture.width, -canvas.texture.height};
 	Vector2 position={0,0};
+	Vector2 previous_mouse={0,0};
+	Vector2 current_mouse={0,0};
+	float x,y;
+	bool first_point_of_interaction=true;
 	while(!WindowShouldClose())
 	{
 
 		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
 			BeginTextureMode(canvas);
-			DrawCircle(GetMouseX(), GetMouseY(), 10, BLACK);
+			x=GetMouseX();
+			y=GetMouseY();
+			current_mouse=(Vector2){x,y};
+			if(!first_point_of_interaction){
+				DrawLineEx(previous_mouse, current_mouse, 20, BLACK);
+			}
+			DrawCircle(x, y, 10, BLACK);
+			first_point_of_interaction=false;
+			previous_mouse=current_mouse;
 			EndTextureMode();
+		}else{
+			first_point_of_interaction=true;
 		}
 		BeginDrawing();
 		ClearBackground(WHITE);
 		//Canvas
-		DrawTextureRec(canvas.texture, canvas_dims, position, BLACK);
+		DrawTextureRec(canvas.texture, canvas_dims, position, WHITE);
 		DrawFPS(50,50);
 		EndDrawing();
 	}
