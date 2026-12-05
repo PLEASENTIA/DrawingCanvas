@@ -1,6 +1,7 @@
 #include "raylib.h"
 #define CANVAS_WIDTH 600
 #define CANVAS_HEIGHT 600
+void draw_buttons();
 
 int main(void){
 	float brush_size=10.0f;
@@ -38,10 +39,32 @@ int main(void){
 		ClearBackground(WHITE);
 		//Canvas
 		DrawTextureRec(canvas.texture, canvas_dims, position, WHITE);
-		DrawFPS(50,50);
+		DrawFPS(5,5);
+		draw_buttons();
 		EndDrawing();
 	}
 	UnloadRenderTexture(canvas);
 	CloseWindow();
 	return 0;
+}
+void draw_buttons(){
+	//Clear button
+	Rectangle rec1={(float)CANVAS_WIDTH*(1.0f/4), (float)CANVAS_HEIGHT*(9.0f/10), 100, 50};
+	Vector2 origin1={(float)rec1.width/2, (float)rec1.height/2};
+	DrawRectanglePro(rec1, origin1, 0, LIGHTGRAY);
+
+	Vector2 text_size1=MeasureTextEx(GetFontDefault(), "Clear", 20, 10);
+	Vector2 text_origin1={text_size1.x/2, text_size1.y/2};
+	Vector2 text_position1={rec1.x, rec1.y};
+	DrawTextPro(GetFontDefault(), "Clear", text_position1, text_origin1, 0, 20, 10, BLACK);
+
+	//Done button
+	Rectangle rec2={(float)CANVAS_WIDTH*(3.0f/4), (float)CANVAS_HEIGHT*(9.0f/10), 100, 50};
+	Vector2 origin2={(float)rec2.width/2, (float)rec2.height/2};
+	DrawRectanglePro(rec2, origin2, 0, LIGHTGRAY);
+
+	Vector2 text_size2=MeasureTextEx(GetFontDefault(), "Done", 20, 10);
+	Vector2 text_origin2={text_size2.x/2, text_size2.y/2};
+	Vector2 text_position2={rec2.x, rec2.y};
+	DrawTextPro(GetFontDefault(), "Done", text_position2, text_origin2, 0, 20, 10, BLACK);
 }
