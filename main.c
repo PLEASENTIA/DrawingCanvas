@@ -1,7 +1,6 @@
 #include "raylib.h"
-#define CANVAS_WIDTH 550
-#define CANVAS_HEIGHT 690
-#define WINDOW_HEIGHT 780
+#define CANVAS_SIZE 500
+#define WINDOW_HEIGHT 600
 #define CANVAS_COLOR WHITE
 #define BRUSH_COLOR BLACK
 int draw_buttons();
@@ -14,9 +13,9 @@ int main(void){
 	float x,y;
 	bool first_point_of_interaction=true;
 	int button_value=0;
-	InitWindow(CANVAS_WIDTH, WINDOW_HEIGHT, "DrawingScreen");
+	InitWindow(CANVAS_SIZE, WINDOW_HEIGHT, "DrawingScreen");
 	SetTargetFPS(60);
-	RenderTexture2D canvas = LoadRenderTexture(CANVAS_WIDTH, CANVAS_HEIGHT);
+	RenderTexture2D canvas = LoadRenderTexture(CANVAS_SIZE, CANVAS_SIZE);
 	BeginTextureMode(canvas);
 	ClearBackground(CANVAS_COLOR);
 	EndTextureMode();
@@ -66,7 +65,7 @@ int main(void){
 }
 int draw_buttons(){
 	//Clear button
-	Rectangle rec1={(float)CANVAS_WIDTH*(1.0f/4), (float)(WINDOW_HEIGHT-CANVAS_HEIGHT)/2+CANVAS_HEIGHT, (float)CANVAS_WIDTH/2, (float)WINDOW_HEIGHT-CANVAS_HEIGHT};
+	Rectangle rec1={(float)CANVAS_SIZE*(1.0f/4), (float)(WINDOW_HEIGHT-CANVAS_SIZE)/2+CANVAS_SIZE, (float)CANVAS_SIZE/2, (float)WINDOW_HEIGHT-CANVAS_SIZE};
 	Vector2 origin1={(float)rec1.width/2, (float)rec1.height/2};
 	DrawRectanglePro(rec1, origin1, 0, LIGHTGRAY);
 
@@ -76,7 +75,7 @@ int draw_buttons(){
 	DrawTextPro(GetFontDefault(), "Clear", text_position1, text_origin1, 0, 20, 10, BLACK);
 
 	//Done button
-	Rectangle rec2={(float)CANVAS_WIDTH*(3.0f/4), (float)(WINDOW_HEIGHT-CANVAS_HEIGHT)/2+CANVAS_HEIGHT, (float)CANVAS_WIDTH/2, (float)WINDOW_HEIGHT-CANVAS_HEIGHT};
+	Rectangle rec2={(float)CANVAS_SIZE*(3.0f/4), (float)(WINDOW_HEIGHT-CANVAS_SIZE)/2+CANVAS_SIZE, (float)CANVAS_SIZE/2, (float)WINDOW_HEIGHT-CANVAS_SIZE};
 	Vector2 origin2={(float)rec2.width/2, (float)rec2.height/2};
 	DrawRectanglePro(rec2, origin2, 0, LIGHTGRAY);
 
