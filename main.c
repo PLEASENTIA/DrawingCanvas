@@ -1,10 +1,10 @@
 #include "raylib.h"
-#define CANVAS_WIDTH 600
-#define CANVAS_HEIGHT 600
+#define CANVAS_WIDTH 550
+#define CANVAS_HEIGHT 690
+#define WINDOW_HEIGHT 780
 #define CANVAS_COLOR WHITE
 #define BRUSH_COLOR BLACK
 int draw_buttons();
-int mouse_over_buttons();
 
 int main(void){
 	float brush_size=10.0f;
@@ -14,7 +14,7 @@ int main(void){
 	float x,y;
 	bool first_point_of_interaction=true;
 	int button_value=0;
-	InitWindow(CANVAS_WIDTH, CANVAS_HEIGHT, "DrawingScreen");
+	InitWindow(CANVAS_WIDTH, WINDOW_HEIGHT, "DrawingScreen");
 	SetTargetFPS(60);
 	RenderTexture2D canvas = LoadRenderTexture(CANVAS_WIDTH, CANVAS_HEIGHT);
 	BeginTextureMode(canvas);
@@ -37,7 +37,7 @@ int main(void){
 			UnloadImage(img);
 			button_value=0;
 		}
-		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT) && !mouse_over_buttons()){
+		if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
 			BeginTextureMode(canvas);
 			x=GetMouseX();
 			y=GetMouseY();
@@ -66,7 +66,7 @@ int main(void){
 }
 int draw_buttons(){
 	//Clear button
-	Rectangle rec1={(float)CANVAS_WIDTH*(1.0f/4), (float)CANVAS_HEIGHT*(9.0f/10), 100, 50};
+	Rectangle rec1={(float)CANVAS_WIDTH*(1.0f/4), (float)(WINDOW_HEIGHT-CANVAS_HEIGHT)/2+CANVAS_HEIGHT, (float)CANVAS_WIDTH/2, (float)WINDOW_HEIGHT-CANVAS_HEIGHT};
 	Vector2 origin1={(float)rec1.width/2, (float)rec1.height/2};
 	DrawRectanglePro(rec1, origin1, 0, LIGHTGRAY);
 
@@ -76,7 +76,7 @@ int draw_buttons(){
 	DrawTextPro(GetFontDefault(), "Clear", text_position1, text_origin1, 0, 20, 10, BLACK);
 
 	//Done button
-	Rectangle rec2={(float)CANVAS_WIDTH*(3.0f/4), (float)CANVAS_HEIGHT*(9.0f/10), 100, 50};
+	Rectangle rec2={(float)CANVAS_WIDTH*(3.0f/4), (float)(WINDOW_HEIGHT-CANVAS_HEIGHT)/2+CANVAS_HEIGHT, (float)CANVAS_WIDTH/2, (float)WINDOW_HEIGHT-CANVAS_HEIGHT};
 	Vector2 origin2={(float)rec2.width/2, (float)rec2.height/2};
 	DrawRectanglePro(rec2, origin2, 0, LIGHTGRAY);
 
@@ -87,8 +87,10 @@ int draw_buttons(){
 
 	//Collision checks for button presses
 	Vector2 mouse_coords={GetMouseX(), GetMouseY()};
-	Rectangle collision_box1={(float)CANVAS_WIDTH*(1.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
-	Rectangle collision_box2={(float)CANVAS_WIDTH*(3.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
+	Rectangle collision_box1={(float)rec1.x-rec1.width/2, (float)rec1.y-rec1.height/2, (float)rec1.width, (float)rec1.height};
+	DrawRectangleLinesEx(collision_box1, 5, BLACK);
+	Rectangle collision_box2={(float)rec2.x-rec2.width/2, (float)rec2.y-rec2.height/2, (float)rec2.width, (float)rec2.height};
+	DrawRectangleLinesEx(collision_box2, 5, BLACK);
 	int button_value=0;
 	if(CheckCollisionPointRec(mouse_coords, collision_box1) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)){
 		return 1;
@@ -96,15 +98,4 @@ int draw_buttons(){
 		return 2;
 	}
 	return 0;
-}
-int mouse_over_buttons(){
-	Vector2 mouse_coords={GetMouseX(), GetMouseY()};
-	Rectangle collision_box1={(float)CANVAS_WIDTH*(1.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
-	Rectangle collision_box2={(float)CANVAS_WIDTH*(3.0f/4)-50, (float)CANVAS_HEIGHT*(9.0f/10)-25, 100, 50};
-	if(CheckCollisionPointRec(mouse_coords, collision_box1) || CheckCollisionPointRec(mouse_coords, collision_box2)){
-		return 1;
-	}else{
-		return 0;
-	}
-
 }
